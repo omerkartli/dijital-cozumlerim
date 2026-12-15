@@ -16,6 +16,9 @@
 <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f1a15" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="no-referrer">
+{%- if site.noindex %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
 
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="{{ site.title | escape }}">
