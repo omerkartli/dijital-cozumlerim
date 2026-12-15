@@ -1,0 +1,68 @@
+# Her kayıttan sonra siteyi derler ve yayınlar.
+# Fotoğraflar yayına çıkmadan önce küçültülür ve içlerindeki konum,
+# tarih ve cihaz bilgileri (EXIF) silinir.
+name: Yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Konum bilgisi taşıyan fotoğrafları bildir
+        run: |
+          bulundu=0
+          while IFS= read -r -d '' f; do
+            if identify -format '%[EXIF:GPSLatitude]' "$f" 2>/dev/null | grep -q .; then
+              echo "::warning file=$f::Bu fotoğrafta konum bilgisi var. Sitede silindi ama repoda duruyor; telefonda konumu kapatıp yeniden yükle."
+              bulundu=1
+            fi
+          done < <(find resimler -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0)
+          [ "$bulundu" = 0 ] && echo "Konum bilgisi taşıyan fotoğraf yok."
+          exit 0
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Siteyi derle
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Fotoğrafları küçült ve bilgilerini sil
+        run: |
+          find _site/resimler -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 \
+            | xargs -0 -r mogrify -auto-orient -strip -resize '2000x2000>' -quality 82
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,59 @@
+---
+layout: varsayilan
+govde_sinifi: anasayfa
+---
+<section class="karsilama">
+  <span class="monogram buyuk" aria-hidden="true">{{ site.monogram }}</span>
+  <h1>{{ site.title }}</h1>
+  <p class="slogan">{{ site.slogan }}</p>
+  <p class="imza">— {{ site.yazar }}</p>
+</section>
+
+{%- assign ilk = site.posts.first -%}
+{%- if ilk %}
+<section class="one-cikan" aria-label="Son yazı">
+  <a href="{{ ilk.url | relative_url }}" class="one-cikan-kart{% unless ilk.kapak %} kapaksiz{% endunless %}">
+    {%- if ilk.kapak %}
+    <img src="{{ ilk.kapak | relative_url }}" alt="" loading="eager">
+    {%- endif %}
+    <div class="one-cikan-metin">
+      <p class="ust-bilgi"><span class="etiket">Son yazı</span> <time datetime="{{ ilk.date | date_to_xmlschema }}">{% include tarih.html tarih=ilk.date %}</time></p>
+      <h2>{{ ilk.baslik | default: ilk.title }}</h2>
+      <p class="giris">{{ ilk.ozet | default: ilk.excerpt | strip_html | truncatewords: 40 }}</p>
+      <span class="devam">Okumaya devam et →</span>
+    </div>
+  </a>
+</section>
+{%- endif %}
+
+{%- if site.posts.size > 1 %}
+<section class="arsiv" aria-label="Önceki yazılar">
+  {%- assign onceki_yil = "" -%}
+  {%- for yazi in site.posts offset: 1 -%}
+    {%- assign yil = yazi.date | date: "%Y" -%}
+    {%- if yil != onceki_yil %}
+      {%- unless forloop.first %}</ol>{% endunless %}
+  <h2 class="yil">{{ yil }}</h2>
+  <ol class="liste">
+      {%- assign onceki_yil = yil -%}
+    {%- endif %}
+    <li>
+      <a href="{{ yazi.url | relative_url }}" class="satir">
+        <div class="satir-metin">
+          <p class="ust-bilgi"><time datetime="{{ yazi.date | date_to_xmlschema }}">{% include tarih.html tarih=yazi.date %}</time></p>
+          <h3>{{ yazi.baslik | default: yazi.title }}</h3>
+          <p class="giris">{{ yazi.ozet | default: yazi.excerpt | strip_html | truncatewords: 24 }}</p>
+        </div>
+        {%- if yazi.kapak %}
+        <img src="{{ yazi.kapak | relative_url }}" alt="" loading="lazy">
+        {%- endif %}
+      </a>
+    </li>
+  {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if site.posts.size == 0 %}
+<p class="bos">Henüz yazı yok. İlk satırlar yolda.</p>
+{%- endif %}

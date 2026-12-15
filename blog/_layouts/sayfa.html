@@ -1,0 +1,9 @@
+---
+layout: varsayilan
+---
+<article class="sayfa-govde">
+  <h1 class="sayfa-baslik">{{ page.baslik | default: page.title }}</h1>
+  <div class="metin">
+    {{ content | replace: 'src="/resimler/', site.baseurl | prepend: 'src="' | append: '/resimler/' }}
+  </div>
+</article>

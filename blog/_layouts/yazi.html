@@ -1,0 +1,51 @@
+---
+layout: varsayilan
+---
+{%- assign baslik = page.baslik | default: page.title -%}
+{%- assign resim_yolu = site.baseurl | prepend: 'src="' | append: '/resimler/' -%}
+<article class="yazi">
+  <header class="yazi-bas{% if page.kapak %} kapakli{% endif %}">
+    <p class="ust-bilgi">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include tarih.html tarih=page.date %}</time>
+      <span aria-hidden="true">·</span>
+      <span>{% include okuma.html icerik=content %}</span>
+    </p>
+    <h1 class="yazi-baslik">{{ baslik }}</h1>
+    {%- if page.ozet %}
+    <p class="yazi-ozet">{{ page.ozet }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if page.kapak %}
+  <figure class="kapak">
+    <img src="{{ page.kapak | relative_url }}" alt="{{ page.kapak_aciklama | default: '' | escape }}" fetchpriority="high">
+    {%- if page.kapak_aciklama %}<figcaption>{{ page.kapak_aciklama }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
+
+  <div class="metin">
+    {{ content | replace: 'src="/resimler/', resim_yolu }}
+  </div>
+
+  <footer class="yazi-son">
+    <div class="sus" aria-hidden="true">❦</div>
+    <p class="imza">{{ site.yazar }}</p>
+  </footer>
+</article>
+
+{%- if page.previous or page.next %}
+<nav class="komsular" aria-label="Diğer yazılar">
+  {%- if page.previous %}
+  <a class="komsu onceki" href="{{ page.previous.url | relative_url }}">
+    <span class="komsu-etiket">← Daha eski</span>
+    <span class="komsu-baslik">{{ page.previous.baslik | default: page.previous.title }}</span>
+  </a>
+  {%- else %}<span></span>{% endif %}
+  {%- if page.next %}
+  <a class="komsu sonraki" href="{{ page.next.url | relative_url }}">
+    <span class="komsu-etiket">Daha yeni →</span>
+    <span class="komsu-baslik">{{ page.next.baslik | default: page.next.title }}</span>
+  </a>
+  {%- endif %}
+</nav>
+{%- endif %}

@@ -23,6 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # blog/ ayrı bir site için hazırlık klasörü; bu sitede yayınlanmamalı
+      # ve kendi reposuna taşınıp orada yayınlanıyor.
+      - name: Blog klasörünü yayından çıkar
+        run: rm -rf blog
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "."
