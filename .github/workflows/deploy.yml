@@ -23,10 +23,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      # blog/ ayrı bir site için hazırlık klasörü; bu sitede yayınlanmamalı
-      # ve kendi reposuna taşınıp orada yayınlanıyor.
-      - name: Blog klasörünü yayından çıkar
-        run: rm -rf blog
+      # blog/ bir Jekyll sitesi: kendi alan adına taşınana kadar burada
+      # /blog/ altında, arama motorlarından gizli olarak yayınlanıyor.
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: blog
+      - name: Blogu derle
+        working-directory: blog
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --config _config.yml,_config.onizleme.yml -d "$RUNNER_TEMP/blog-site"
+      - name: Blog fotoğraflarını küçült ve EXIF bilgilerini sil
+        run: |
+          command -v mogrify >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q imagemagick; }
+          find "$RUNNER_TEMP/blog-site/resimler" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 \
+            | xargs -0 -r mogrify -auto-orient -strip -resize '2000x2000>' -quality 82
+      - name: Kaynak yerine derlenmiş blogu koy
+        run: |
+          rm -rf blog
+          mv "$RUNNER_TEMP/blog-site" blog
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "."

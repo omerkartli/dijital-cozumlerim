@@ -1,0 +1,6 @@
+# Geçici önizleme: blog, kendi alan adına taşınana kadar
+# omerkartli.github.io/dijital-cozumlerim/blog/ altında yayınlanıyor.
+# Bu dosya yalnızca o yayında kullanılır; arama motorlarından gizler.
+url: "https://omerkartli.github.io"
+baseurl: "/dijital-cozumlerim/blog"
+noindex: true

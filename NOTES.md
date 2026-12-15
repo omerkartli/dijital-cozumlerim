@@ -142,6 +142,19 @@ Instagram, Google bağlantıları ve gerçek yorumlar kurgusalla değiştirildi.
 formu hiçbir numaraya mesaj göndermez (`WA_NUMBER` boş), sayfalar `noindex`.
 Gerçek sitedeki menü ya da fiyat değişirse bu kopya kendiliğinden güncellenmez.
 
+## Blog (`blog/`)
+
+Ayrı bir alan adına taşınacak kişisel blog; **Jekyll** sitesi, bu repodaki tek
+derlenen kısım. Taşınana kadar `.../dijital-cozumlerim/blog/` adresinde
+yayınlanıyor: `deploy.yml` onu `_config.onizleme.yml` ile derleyip kaynağın
+yerine koyuyor, fotoğrafların EXIF bilgisini siliyor. Önizleme sürümü
+`noindex` taşır ki bu adres arama motorlarına düşmesin. CI'daki HTML
+doğrulaması `blog/`'u atlıyor (ham Liquid şablonları geçerli HTML değil).
+
+Domain'e taşınırken: klasörü yeni reponun köküne koy, `_config.yml`'deki
+`url`'i düzelt, `blog/.github/workflows/yayinla.yml` orada kendi başına
+çalışır. Buradaki derleme adımları ve `_config.onizleme.yml` silinir.
+
 ## Yapılmayanlar / sıradakiler
 
 - Etkinlik sahibine e-posta/bildirim yok; onay bekleyen fotoğrafı görmek için

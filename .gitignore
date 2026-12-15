@@ -1,2 +1,4 @@
 .wrangler/
 .DS_Store
+blog/_site/
+blog/.jekyll-cache/

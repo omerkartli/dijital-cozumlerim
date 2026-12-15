@@ -2,6 +2,10 @@
 layout: null
 ---
 User-agent: *
+{%- if site.noindex %}
+Disallow: /
+{%- else %}
 Allow: /
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
+{%- endif %}
