@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────
+#  Blogun genel ayarları
+#  Tırnak içindeki yazıları değiştirmen yeterli.
+#  Buradaki değişiklikler birkaç dakika içinde siteye yansır.
+# ─────────────────────────────────────────────────────────────
+
+# Blogun adı: tarayıcı sekmesinde ve sayfanın üstünde görünür.
+title: "Kenar Notları"
+
+# Yazar adı olarak görünecek mahlas. Gerçek ad yazma.
+yazar: "N. Kalem"
+
+# Monogram: üstteki yuvarlak içinde görünen bir ya da iki harf.
+monogram: "N"
+
+# Ana sayfada blog adının altındaki tek satırlık söz.
+slogan: "Bir fincan çayın soğuma süresinde yazılmış şeyler."
+
+# Google'da ve WhatsApp paylaşımlarında görünen kısa tanıtım.
+description: "Gündelik hayatın kenarına düşülmüş denemeler, notlar ve fotoğraflar."
+
+# Bağlantı paylaşılınca görünen varsayılan görsel (yazının kapağı yoksa).
+paylasim_gorseli: "/resimler/paylasim.jpg"
+
+# ── Aşağısı teknik ayarlar; site taşınmadıkça dokunma ─────────
+
+# Sitenin tam adresi. Örnek: https://mahlas.github.io
+url: "https://mahlas.github.io"
+# Repo adı "mahlas.github.io" ise boş kalır.
+# Başka bir adsa (örn. "blog") "/blog" yazılır.
+baseurl: ""
+
+lang: tr
+timezone: Europe/Istanbul
+permalink: /:year/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: ["lsquo", "rsquo", "ldquo", "rdquo"]
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: yazi }
+  - scope: { path: "" }
+    values: { layout: sayfa }
+
+exclude:
+  - README.md
+  - YAZI-EKLEME.md
+  - ornek-yazi.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

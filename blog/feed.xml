@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ site.title | xml_escape }}</title>
+  <link>{{ '/' | absolute_url }}</link>
+  <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+  <description>{{ site.description | xml_escape }}</description>
+  <language>tr</language>
+  {%- for yazi in site.posts limit: 20 %}
+  <item>
+    <title>{{ yazi.baslik | default: yazi.title | xml_escape }}</title>
+    <link>{{ yazi.url | absolute_url }}</link>
+    <guid isPermaLink="true">{{ yazi.url | absolute_url }}</guid>
+    <pubDate>{{ yazi.date | date_to_rfc822 }}</pubDate>
+    <description>{{ yazi.ozet | default: yazi.excerpt | strip_html | xml_escape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

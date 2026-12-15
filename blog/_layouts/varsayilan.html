@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.govde_sinifi | default: page.layout }}">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+{% include ust.html %}
+<main id="icerik">
+{{ content }}
+</main>
+{% include alt.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>
