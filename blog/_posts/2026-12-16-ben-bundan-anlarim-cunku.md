@@ -1,5 +1,6 @@
 ---
 baslik: "Ben Bundan Anlarım Çünkü"
+kapak: /resimler/yaprak-ve-papatya.jpg
 ---
 
 Baktım kafamın içi susmuyor, cümleler içimde büyüyor, zihnim tükenmez bir kalem gibi fütursuzca savruluyor cümlelerden mürekkep bir deryada; ben de burada biraz susturmak istedim içimi. Biraz soluklansın, dinlensin ve sakince yoluna devam edebilsin diye. Ben bundan anlarım çünkü. Yazarım, kâğıdın pürüzsüz vücudunda raks ettirerek kalemimi. Bundan anlarım, titrek bir mumun ışığında nice gözyaşları ve mutluluklar düşten bir balık olup dalıp çıkarken sonsuz cümle denizine.
