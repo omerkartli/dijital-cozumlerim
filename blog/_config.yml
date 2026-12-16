@@ -11,10 +11,11 @@ title: "Yara Bandı"
 yazar: "Yıldız"
 
 # Monogram: üstteki yuvarlak içinde görünen bir ya da iki harf.
-monogram: "Y"
+# Boş bırakılırsa ("") harf yerine yıldız simgesi görünür.
+monogram: ""
 
 # Ana sayfada blog adının altındaki tek satırlık söz.
-slogan: "Sahibinden temiz karalama defteri, dosta gider."
+slogan: "Sahibinden, temiz karalama defteri; dosta gider."
 
 # Google'da ve WhatsApp paylaşımlarında görünen kısa tanıtım.
 description: "Gündelik hayatın kenarına düşülmüş denemeler, notlar ve fotoğraflar."

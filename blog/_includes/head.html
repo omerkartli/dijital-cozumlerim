@@ -42,7 +42,11 @@
 
 <link rel="preload" href="{{ '/assets/fonts/lora-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- if site.monogram and site.monogram != "" %}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f5efe3' stroke='%236b4a2f' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='32' text-anchor='middle' fill='%233b2a1d'%3E{{ site.monogram | url_encode }}%3C/text%3E%3C/svg%3E">
+{%- else %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f5efe3' stroke='%236b4a2f' stroke-width='3'/%3E%3Cpath transform='translate(14 13.5) scale(1.5)' fill='%233b2a1d' d='M12 2.6l2.85 5.95 6.55.85-4.8 4.55 1.2 6.5L12 17.3l-5.8 3.15 1.2-6.5-4.8-4.55 6.55-.85z'/%3E%3C/svg%3E">
+{%- endif %}
 <script>
   // Gece modu tercihini sayfa çizilmeden uygula ki göz kırpmasın.
   try { var t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
