@@ -1,4 +1,4 @@
-# Kenar Notları
+# Yara Bandı
 
 Kişisel deneme ve fotoğraf blogu. Jekyll ile yazılmış, GitHub Pages'te yayınlanıyor.
 
