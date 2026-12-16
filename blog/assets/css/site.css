@@ -194,7 +194,8 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
 }
 .etiket { color: var(--vurgu); }
-.sus { text-align: center; color: var(--vurgu); font-size: 1.4rem; line-height: 1; opacity: .8; }
+.sus { text-align: center; color: var(--vurgu); line-height: 1; opacity: .85; }
+.sus .kalem { width: 1.25rem; height: 1.9rem; display: inline-block; transform: rotate(-35deg); }
 .devam { color: var(--vurgu); font-style: italic; text-decoration: none; }
 .imza { font-family: var(--serif-baslik); font-style: italic; font-size: 1.25rem; color: var(--murekkep-2); }
 
